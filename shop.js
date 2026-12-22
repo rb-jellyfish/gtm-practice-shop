@@ -19,7 +19,7 @@ function addToCart(p) {
   const f = faults();
   const ecommerce = { currency: 'AUD', value: f.has('text') ? String(p.price) : p.price, items: [item(p)] };
   const event = f.has('name') ? 'addToCart' : 'add_to_cart';
-  dataLayer.push({ ecommerce: null }); // so Block C cannot pick up the last product's value
+  if (f.has('path')) dataLayer.push({ ecommerce: undefined }); // so Block C cannot pick up the last product's value
   Shop.push(f.has('path') ? { event, ...ecommerce } : { event, ecommerce });
   const line = cart.find(l => l.id === p.id);
   line ? line.qty++ : cart.push({ id: p.id, qty: 1 });
@@ -88,8 +88,8 @@ $('gtmForm').onsubmit = e => {
 };
 const consentText = () => { $('consentOpen').textContent = 'Consent: ' + (Shop.consent === 'granted' ? 'allowed' : 'denied'); $('consentNow').textContent = 'Analytics storage is ' + Shop.consent + '. Ad storage stays denied.'; };
 $('consentOpen').onclick = () => $('consent').showModal();
-$('consent').onclose = () => {
-  const v = $('consent').returnValue; $('consent').returnValue = '';
+$('consent').querySelector('form').onsubmit = e => {
+  const v = e.submitter && e.submitter.value;
   if (v !== 'granted' && v !== 'denied') return;
   Shop.consent = v; Shop.save('shop_consent', v);
   gtag('consent', 'update', { analytics_storage: v });
