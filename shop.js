@@ -19,6 +19,7 @@ function addToCart(p) {
   const f = faults();
   const ecommerce = { currency: 'AUD', value: f.has('text') ? String(p.price) : p.price, items: [item(p)] };
   const event = f.has('name') ? 'addToCart' : 'add_to_cart';
+  dataLayer.push({ ecommerce: null }); // so Block C cannot pick up the last product's value
   Shop.push(f.has('path') ? { event, ...ecommerce } : { event, ecommerce });
   const line = cart.find(l => l.id === p.id);
   line ? line.qty++ : cart.push({ id: p.id, qty: 1 });
