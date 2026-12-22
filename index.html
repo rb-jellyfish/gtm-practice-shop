@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practice shop</title>
+<script src="config.js"></script>
+<script src="analytics.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<p class="note">Practice site. Nothing is for sale and no payment is taken. Do not enter personal details.</p>
+<header><a class="mark" href="#home">Practice shop</a>
+<nav><a href="#home">Products</a><a href="#cart">Cart (<span id="count">0</span>)</a><button id="consentOpen" type="button">Consent</button></nav></header>
+<div class="layout">
+<main id="view" tabindex="-1"></main>
+<aside aria-label="Tracking panel">
+<h2>Tracking panel</h2>
+<form id="gtmForm"><label for="gtmId">GTM container ID</label>
+<div class="row"><input id="gtmId" placeholder="GTM-XXXXXXX" autocomplete="off" spellcheck="false"><button>Load</button></div>
+<p id="gtmState" role="status"></p><p class="hint">Clear the box and select Load to go back to the default container.</p></form>
+<div class="row head"><h3>Data layer</h3><button id="clear" type="button">Clear list</button></div>
+<p class="hint">Newest first. Only the shop's own events show here. Type <code>dataLayer</code> in the console to see everything.</p>
+<div id="log"></div>
+<details><summary>Break it on purpose</summary>
+<p>Each switch adds one fault to the next <code>add_to_cart</code> event.</p>
+<label class="sw"><input type="checkbox" data-fault="name"> Block A</label>
+<label class="sw"><input type="checkbox" data-fault="text"> Block B</label>
+<label class="sw"><input type="checkbox" data-fault="path"> Block C</label>
+</details></aside></div>
+<dialog id="consent"><form method="dialog"><h2>Analytics consent</h2><p id="consentNow"></p>
+<div class="row"><button value="denied">Deny</button><button value="granted" class="go">Allow</button></div></form></dialog>
+<script src="shop.js"></script></body></html>
